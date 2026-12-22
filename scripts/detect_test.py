@@ -1,10 +1,17 @@
-import cv2
 import sys
 import time
-
+import pathlib
+import cv2
+from pathlib import Path
 from presence_lock.detector import FaceDetector
 
+
+ROOT = Path(__file__).resolve().parent.parent
+MODEL = ROOT / "models" / "face_detection_yunet_2023mar.onnx"
+
 def main():
+
+
 
     cap = cv2.VideoCapture(0, cv2.CAP_DSHOW) # Caméra par défaut
 
@@ -20,7 +27,7 @@ def main():
     fps_smooth = 30
     alpha = 0.2
     
-    detector = FaceDetector("models/face_detection_yunet_2023mar.onnx", (640, 480))
+    detector = FaceDetector(str(MODEL), (640, 480))
                                                          
     while True:
         ret, frame = cap.read()
@@ -42,7 +49,7 @@ def main():
             cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
         
             score_trust = float(face[14])
-            cv2.putText(frame, f"{score_trust:.2f}", (x, y - 10), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+            cv2.putText(frame, f"{score_trust:.2f}", max(y - 10, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
             
             for i in range(5):
                 px = int(face[4+2*i])
