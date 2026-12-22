@@ -49,7 +49,7 @@ def main():
             cv2.rectangle(frame, (x, y), (x + w, y + h), (0, 255, 0), 2)
         
             score_trust = float(face[14])
-            cv2.putText(frame, f"{score_trust:.2f}", max(y - 10, 15), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+            cv2.putText(frame, f"{score_trust:.2f}", (x, max(y - 10, 15)), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
             
             for i in range(5):
                 px = int(face[4+2*i])
