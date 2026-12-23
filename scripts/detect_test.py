@@ -4,6 +4,7 @@ import pathlib
 import cv2
 from pathlib import Path
 from presence_lock.detector import FaceDetector
+from presence_lock.recognizer import FaceRecognizer
 
 
 ROOT = Path(__file__).resolve().parent.parent
